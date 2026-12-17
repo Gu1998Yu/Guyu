@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模具刀具加工速查卡 · 内R角与深度</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23252d35'/%3E%3Ccircle cx='12' cy='12' r='6' fill='none' stroke='%23c8761f' stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+  :root{
+    --bg:#eef0f2;
+    --card:#ffffff;
+    --ink:#1c2126;
+    --ink2:#4a525b;
+    --ink3:#828b94;
+    --line:#e3e7ea;
+    --graphite:#252d35;
+    --graphite2:#333d46;
+    --steel:#2f6f86;
+    --amber:#c8761f;
+    --green:#2f7d55;
+    --yellow:#b78a1e;
+    --orange:#c2621f;
+    --red:#b3422f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:var(--bg);}
+  body{
+    font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding:18px 12px 40px;
+  }
+  .wrap{max-width:460px;margin:0 auto;}
+  .num{font-variant-numeric:tabular-nums;}
+
+  .hero{
+    background:linear-gradient(160deg,var(--graphite) 0%,var(--graphite2) 100%);
+    color:#f3f5f7;
+    border-radius:16px;
+    padding:22px 20px 20px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;
+    border:14px solid rgba(200,118,31,.16);border-radius:50%;
+  }
+  .hero .kicker{font-size:12px;letter-spacing:2px;color:var(--amber);font-weight:700;}
+  .hero h1{font-size:23px;font-weight:900;margin:6px 0 4px;letter-spacing:.5px;}
+  .hero .sub{font-size:12.5px;color:#aeb7c0;}
+  .laws{display:flex;gap:10px;margin-top:16px;position:relative;z-index:1;}
+  .law{
+    flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+    border-radius:10px;padding:10px 12px;
+  }
+  .law .t{font-size:11px;color:#9aa4ad;margin-bottom:3px;}
+  .law .v{font-size:17px;font-weight:900;color:#fff;}
+  .law .v span{color:var(--amber);}
+
+  .card{
+    background:var(--card);border-radius:14px;padding:18px 16px 16px;margin-top:14px;
+    box-shadow:0 1px 2px rgba(20,30,40,.05);
+  }
+  .card h2{
+    font-size:15px;font-weight:900;display:flex;align-items:center;gap:8px;margin-bottom:4px;
+  }
+  .card h2 .idx{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:22px;height:22px;border-radius:7px;background:var(--graphite);color:#fff;font-size:12px;
+  }
+  .card .desc{font-size:12px;color:var(--ink3);margin:0 0 12px 30px;}
+
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  .rtable th{
+    background:#f4f6f8;color:var(--ink2);font-weight:700;font-size:11.5px;
+    padding:7px 8px;text-align:left;border-bottom:1px solid var(--line);
+  }
+  .rtable th:first-child{border-radius:7px 0 0 0;}
+  .rtable th:last-child{border-radius:0 7px 0 0;}
+  .rtable td{padding:7.5px 8px;border-bottom:1px solid #eef1f3;}
+  .rtable tr:last-child td{border-bottom:none;}
+  .rtable .r{font-weight:900;color:var(--steel);}
+  .tag{
+    display:inline-block;font-size:10.5px;font-weight:700;padding:1.5px 7px;border-radius:20px;
+  }
+  .tag.limit{background:#f7e6d6;color:var(--orange);}
+  .tag.normal{background:#e7f1ec;color:var(--green);}
+  .tag.std{background:#e9eff3;color:var(--steel);}
+
+  .note{
+    margin-top:12px;background:#f7f9fa;border-left:3px solid var(--amber);
+    border-radius:0 8px 8px 0;padding:9px 11px;font-size:12px;color:var(--ink2);
+  }
+  .note b{color:var(--ink);}
+  .note .formula{font-weight:900;color:var(--steel);font-size:13px;}
+
+  .levels{display:flex;flex-direction:column;gap:8px;}
+  .lvl{
+    display:flex;align-items:center;gap:12px;border-radius:9px;padding:9px 12px;
+    background:#f7f9fa;border:1px solid var(--line);
+  }
+  .lvl .ld{
+    font-weight:900;font-size:14px;min-width:62px;color:var(--ink);
+  }
+  .lvl .ld small{display:block;font-size:10px;font-weight:500;color:var(--ink3);}
+  .lvl .txt{font-size:12px;color:var(--ink2);flex:1;}
+  .lvl .txt b{color:var(--ink);}
+  .lvl.g1{border-left:4px solid var(--green);}
+  .lvl.g2{border-left:4px solid #7aa35a;}
+  .lvl.g3{border-left:4px solid var(--yellow);}
+  .lvl.g4{border-left:4px solid var(--orange);}
+  .lvl.g5{border-left:4px solid #c0513a;}
+  .lvl.g6{border-left:4px solid var(--red);background:#fbf1ee;}
+
+  .sols{display:flex;flex-direction:column;gap:9px;}
+  .sol{display:flex;gap:11px;align-items:flex-start;}
+  .sol .n{
+    flex:none;width:24px;height:24px;border-radius:8px;background:#e9eff3;color:var(--steel);
+    font-weight:900;font-size:12.5px;display:flex;align-items:center;justify-content:center;margin-top:1px;
+  }
+  .sol .c b{font-size:13px;display:block;}
+  .sol .c span{font-size:12px;color:var(--ink2);}
+
+  .redlines{background:#fbf1ee;border:1px solid #efd9d2;border-radius:10px;padding:13px 14px;}
+  .redlines h3{font-size:13px;color:var(--red);font-weight:900;margin-bottom:8px;}
+  .redlines ul{list-style:none;display:flex;flex-direction:column;gap:7px;}
+  .redlines li{font-size:12px;color:var(--ink2);padding-left:18px;position:relative;}
+  .redlines li::before{content:"";position:absolute;left:2px;top:7px;width:7px;height:7px;border-radius:2px;background:var(--red);}
+  .redlines li b{color:var(--ink);}
+
+  .chant{
+    margin-top:14px;background:linear-gradient(160deg,var(--graphite),var(--graphite2));
+    color:#f0f3f5;border-radius:14px;padding:16px 18px;text-align:center;
+  }
+  .chant .big{font-size:15px;font-weight:900;line-height:1.7;}
+  .chant .big span{color:var(--amber);}
+  .chant .src{font-size:10.5px;color:#8f99a2;margin-top:9px;line-height:1.5;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">MOLD · MACHINING GUIDE</div>
+    <h1>模具刀具加工速查</h1>
+    <div class="sub">内R角 与 可加工深度 · 设计画图前先翻</div>
+    <div class="laws">
+      <div class="law">
+        <div class="t">内R角</div>
+        <div class="v num">R = <span>D/2</span></div>
+      </div>
+      <div class="law">
+        <div class="t">加工深度</div>
+        <div class="v num">看 <span>L/D</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">1</span>刀具直径 ↔ 内R角</h2>
+    <div class="desc">平底立铣刀内角最小 R = 刀具半径</div>
+    <table class="rtable">
+      <thead>
+        <tr><th>刀具直径 D</th><th>最小内R</th><th>实用说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">φ1</td><td class="r num">R0.5</td><td><span class="tag limit">极限·浅槽≤3mm</span></td></tr>
+        <tr><td class="num">φ2</td><td class="r num">R1</td><td><span class="tag limit">清角下限</span></td></tr>
+        <tr><td class="num">φ3</td><td class="r num">R1.5</td><td><span class="tag normal">常用</span></td></tr>
+        <tr><td class="num">φ4</td><td class="r num">R2</td><td><span class="tag normal">较经济</span></td></tr>
+        <tr><td class="num">φ6</td><td class="r num">R3</td><td><span class="tag std">标准</span></td></tr>
+        <tr><td class="num">φ8</td><td class="r num">R4</td><td><span class="tag std">开粗/常规</span></td></tr>
+        <tr><td class="num">φ10</td><td class="r num">R5</td><td><span class="tag std">常规</span></td></tr>
+        <tr><td class="num">φ12</td><td class="r num">R6</td><td><span class="tag std">大面/深腔</span></td></tr>
+        <tr><td class="num">φ16 / φ20</td><td class="r num">R8 / R10</td><td><span class="tag std">大开粗</span></td></tr>
+      </tbody>
+    </table>
+    <div class="note">
+      <b>R 要随槽深放大：</b>槽深 H 时经济内 R ≈ <span class="formula num">H/10 + 0.5</span>（如深30mm，根部R建议≥R3.5）。画图内R取刀半径的 <b>1.1 倍</b>更稳。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">2</span>长径比 L/D 分级</h2>
+    <div class="desc">悬伸长度 ÷ 刀具直径，决定能不能做</div>
+    <div class="levels">
+      <div class="lvl g1">
+        <div class="ld num">≤4D<small>标准刃长</small></div>
+        <div class="txt"><b>常规可靠</b>，标准立铣刀、正常参数</div>
+      </div>
+      <div class="lvl g2">
+        <div class="ld num">3~5D<small>深槽起点</small></div>
+        <div class="txt">深宽比&gt;3:1，减小每层切深、降进给</div>
+      </div>
+      <div class="lvl g3">
+        <div class="ld num">5~10D<small>模具厂可做</small></div>
+        <div class="txt">加长/长颈刀 + <b>热缩或液压防震刀柄</b></div>
+      </div>
+      <div class="lvl g4">
+        <div class="ld num">10~15D<small>困难</small></div>
+        <div class="txt">需定制刀，慢、贵、易让刀</div>
+      </div>
+      <div class="lvl g5">
+        <div class="ld num">15~20D<small>高风险</small></div>
+        <div class="txt">极易振刀、断刀</div>
+      </div>
+      <div class="lvl g6">
+        <div class="ld num">≥20D<small>切削极限</small></div>
+        <div class="txt"><b>建议直接 EDM 电火花</b></div>
+      </div>
+    </div>
+    <div class="note">
+      <b>注意夹头干涉：</b>窄深槽里夹头比刀粗，刀伸到槽底时夹头不能撞工件，实际有效深度往往比刃长还小。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="idx">3</span>铣不到怎么办</h2>
+    <div class="desc">小R、深槽、死角的四种设计出路</div>
+    <div class="sols">
+      <div class="sol">
+        <div class="n">1</div>
+        <div class="c"><b>大刀开粗 + 小刀清角</b><span>分两把刀，效率和小R兼顾</span></div>
+      </div>
+      <div class="sol">
+        <div class="n">2</div>
+        <div class="c"><b>EDM 电火花</b><span>内尖角、超深筋槽、清角死角，石墨电极打</span></div>
+      </div>
+      <div class="sol">
+        <div class="n">3</div>
+        <div class="c"><b>拆镶件 · 线切割</b><span>线割可做尖角，封胶/配合面拼镶件，方便维修</span></div>
+      </div>
+      <div class="sol">
+        <div class="n">4</div>
+        <div class="c"><b>做避空 / 退刀槽</b><span>配合面铣不到的根部直接让位</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="redlines">
+      <h3>画图 DFM 红线</h3>
+      <ul>
+        <li>内R优先取 <b>R1 / R1.5 / R2 / R3</b>，尽量≥R1；R0.5只在浅处</li>
+        <li>筋槽<b>深宽比控制在 5:1 以内</b>，超过按 EDM 或镶件设计</li>
+        <li>要尖角、深清根的封胶/配合位，画成<b>镶件或避空位</b>，不画铣削尖角</li>
+        <li>深腔、深槽预留<b>刀具和夹头的进出空间</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="chant">
+    <div class="big">
+      R 看刀半径 <span>(D/2)</span><br>
+      深看长径比：<span>≤4D 随便做 · 5~10D 上防震 · 超了放电或拆镶件</span>
+    </div>
+    <div class="src">数据参考：米思米腔槽设计指南、JLCC / JYC 刀具能力、成均五金深槽加工等公开资料；具体以本厂刀具库与工艺确认为准。</div>
+  </div>
+
+</div>
+</body>
+</html>
